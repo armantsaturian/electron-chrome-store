@@ -1,0 +1,66 @@
+{
+  "name": "electron-chrome-store",
+  "version": "0.1.0",
+  "description": "Chrome extension and Web Store support for Electron apps",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./preload": {
+      "types": "./dist/renderer/preload.d.ts",
+      "default": "./dist/renderer/preload.js"
+    },
+    "./browser-action": {
+      "types": "./dist/browser-action/index.d.ts",
+      "default": "./dist/browser-action/index.js"
+    },
+    "./browser-action/preload": {
+      "types": "./dist/browser-action/preload.d.ts",
+      "default": "./dist/browser-action/preload.js"
+    },
+    "./web-store/preload": {
+      "types": "./dist/web-store/preload.d.ts",
+      "default": "./dist/web-store/preload.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "peerDependencies": {
+    "electron": ">=28.0.0"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.5",
+    "@types/chrome": "^0.1.38",
+    "electron": "^35.0.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "electron",
+    "chrome",
+    "extensions",
+    "web-store",
+    "crx",
+    "browser"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ArcNextLabs/electron-chrome-store"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
